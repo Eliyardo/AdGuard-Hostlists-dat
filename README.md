@@ -12,14 +12,17 @@ An automated weekly builder that converts all [AdGuard HostlistsRegistry](https:
 
 ## Download
 
-Direct links to the latest weekly release:
+### `geosite_ADG.dat`
 
-* **`geosite_ADG.dat`**
-  * [https://github.com/Eliyardo/AdGuard-Hostlists-dat/releases/latest/download/geosite_ADG.dat](https://github.com/Eliyardo/AdGuard-Hostlists-dat/releases/latest/download/geosite_ADG.dat)
-  * SHA-256: [https://github.com/Eliyardo/AdGuard-Hostlists-dat/releases/latest/download/geosite_ADG.dat.sha256sum](https://github.com/Eliyardo/AdGuard-Hostlists-dat/releases/latest/download/geosite_ADG.dat.sha256sum)
-* **`geoip_ADG.dat`**
-  * [https://github.com/Eliyardo/AdGuard-Hostlists-dat/releases/latest/download/geoip_ADG.dat](https://github.com/Eliyardo/AdGuard-Hostlists-dat/releases/latest/download/geoip_ADG.dat)
-  * SHA-256: [https://github.com/Eliyardo/AdGuard-Hostlists-dat/releases/latest/download/geoip_ADG.dat.sha256sum](https://github.com/Eliyardo/AdGuard-Hostlists-dat/releases/latest/download/geoip_ADG.dat.sha256sum)
+https://github.com/Eliyardo/AdGuard-Hostlists-dat/releases/latest/download/geosite_ADG.dat
+
+* **SHA-256:** [geosite_ADG.dat.sha256sum](https://github.com/Eliyardo/AdGuard-Hostlists-dat/releases/latest/download/geosite_ADG.dat.sha256sum)
+
+### `geoip_ADG.dat`
+
+https://github.com/Eliyardo/AdGuard-Hostlists-dat/releases/latest/download/geoip_ADG.dat
+
+* **SHA-256:** [geoip_ADG.dat.sha256sum](https://github.com/Eliyardo/AdGuard-Hostlists-dat/releases/latest/download/geoip_ADG.dat.sha256sum)
 
 ---
 
