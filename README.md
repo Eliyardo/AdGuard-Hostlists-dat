@@ -10,9 +10,22 @@ An automated weekly builder that converts all [AdGuard HostlistsRegistry](https:
 
 ---
 
+## Download
+
+Direct links to the latest weekly release:
+
+* **`geosite_ADG.dat`**
+  * [https://github.com/Eliyardo/AdGuard-Hostlists-dat/releases/latest/download/geosite_ADG.dat](https://github.com/Eliyardo/AdGuard-Hostlists-dat/releases/latest/download/geosite_ADG.dat)
+  * SHA-256: [https://github.com/Eliyardo/AdGuard-Hostlists-dat/releases/latest/download/geosite_ADG.dat.sha256sum](https://github.com/Eliyardo/AdGuard-Hostlists-dat/releases/latest/download/geosite_ADG.dat.sha256sum)
+* **`geoip_ADG.dat`**
+  * [https://github.com/Eliyardo/AdGuard-Hostlists-dat/releases/latest/download/geoip_ADG.dat](https://github.com/Eliyardo/AdGuard-Hostlists-dat/releases/latest/download/geoip_ADG.dat)
+  * SHA-256: [https://github.com/Eliyardo/AdGuard-Hostlists-dat/releases/latest/download/geoip_ADG.dat.sha256sum](https://github.com/Eliyardo/AdGuard-Hostlists-dat/releases/latest/download/geoip_ADG.dat.sha256sum)
+
+---
+
 ## Usage in Xray
 
-1. Download `geosite_ADG.dat` and `geoip_ADG.dat` from the [**Releases**](../../releases/latest) page.
+1. Download `geosite_ADG.dat` and `geoip_ADG.dat` using the links above (or from the [**Releases**](https://github.com/Eliyardo/AdGuard-Hostlists-dat/releases/latest) page).
 2. Place them in Xray's asset directory alongside your existing `geosite.dat` and `geoip.dat`.
 3. Reference any AdGuard blocklist using its lowercase tag in `routing.rules`:
 
