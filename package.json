@@ -1,0 +1,11 @@
+{
+  "name": "adguard-geosite",
+  "version": "1.0.0",
+  "description": "Xray-compatible geosite.dat built weekly from AdGuard Home HostlistsRegistry blocklists",
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "license": "GPL-3.0"
+}

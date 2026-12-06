@@ -1,0 +1,74 @@
+name: Weekly AdGuard Geosite Build
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * 1" # Every Monday at 03:00 UTC
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "README.md"
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run tests
+        run: npm test
+
+      - name: Build geosite_ADG.dat and geoip_ADG.dat
+        run: npm run build
+
+      - name: Check if dat files changed since latest release
+        id: check_diff
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          NEW_HASH="$(awk '{print $1}' dist/geosite_ADG.dat.sha256sum):$(awk '{print $1}' dist/geoip_ADG.dat.sha256sum)"
+
+          OLD_SITE=""
+          OLD_IP=""
+          if gh release download --pattern "geosite_ADG.dat.sha256sum" --output /tmp/prev-site.sha256sum 2>/dev/null; then
+            OLD_SITE=$(awk '{print $1}' /tmp/prev-site.sha256sum)
+          fi
+          if gh release download --pattern "geoip_ADG.dat.sha256sum" --output /tmp/prev-ip.sha256sum 2>/dev/null; then
+            OLD_IP=$(awk '{print $1}' /tmp/prev-ip.sha256sum)
+          fi
+          OLD_HASH="${OLD_SITE}:${OLD_IP}"
+
+          if [ "$NEW_HASH" = "$OLD_HASH" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No changes detected ($NEW_HASH). Skipping release."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "Update detected ($OLD_HASH -> $NEW_HASH)."
+          fi
+
+      - name: Publish GitHub Release
+        if: steps.check_diff.outputs.changed == 'true' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v$(date -u +%Y%m%d-%H%M)"
+          TITLE="AdGuard Geosite & GeoIP $(date -u +%Y-%m-%d)"
+          gh release create "$TAG" \
+            dist/geosite_ADG.dat \
+            dist/geosite_ADG.dat.sha256sum \
+            dist/geoip_ADG.dat \
+            dist/geoip_ADG.dat.sha256sum \
+            dist/manifest.json \
+            dist/CATEGORIES.md \
+            --title "$TITLE" \
+            --notes-file dist/CATEGORIES.md
